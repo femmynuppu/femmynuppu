@@ -72,7 +72,7 @@ def chart(days, total, restricted):
 text{{font-family:ui-monospace,Menlo,Consolas,monospace;fill:#b3c3c3;font-size:20px}}
 .label{{font:26px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;fill:#d6dfde}}
 .number{{font:bold 60px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;fill:#f6f2e9;letter-spacing:-2px}}
-@media(prefers-reduced-motion:no-preference){{.trace{{animation:reveal 1.65s ease-out}}@keyframes reveal{{from{{stroke-dashoffset:1}}to{{stroke-dashoffset:0}}}}}}
+@media(prefers-reduced-motion:no-preference){{.trace{{stroke-dasharray:1150;animation:reveal 1.65s ease-out}}@keyframes reveal{{from{{stroke-dashoffset:1150}}to{{stroke-dashoffset:0}}}}}}
 </style>
 <rect width="1120" height="370" rx="18" fill="url(#panel)"/>
 <circle cx="51" cy="40" r="7" fill="#ffae6d"/>
@@ -83,7 +83,7 @@ text{{font-family:ui-monospace,Menlo,Consolas,monospace;fill:#b3c3c3;font-size:2
 <g stroke="#303b3b" stroke-width="1">{''.join(grid)}<path d="M44 304H1076M44 248H1076M44 193H1076" stroke-dasharray="4 6"/></g>
 <path d="{path}V304H44Z" fill="url(#under)"/>
 <path d="{path}V304H44Z" fill="url(#lines)"/>
-<path d="{path}" stroke="url(#signal)" stroke-linejoin="round" stroke-width="4" fill="none" class="trace" pathLength="1" stroke-dasharray="1 1"/>
+<path d="{path}" stroke="url(#signal)" stroke-linejoin="round" stroke-width="4" fill="none" class="trace"/>
 <circle cx="1076" cy="{tip}" r="14" fill="#f5a766" opacity=".16"/>
 <circle cx="1076" cy="{tip}" r="6" fill="#ffc48f"/>
 <g text-anchor="middle">{''.join(ticks)}</g>
