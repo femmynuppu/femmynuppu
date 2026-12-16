@@ -1,30 +1,48 @@
-name: Refresh contribution animation
+name: Refresh profile activity
 
 on:
   schedule:
     - cron: "17 0 * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/snake.yml"
+      - "scripts/activity.py"
+
+concurrency:
+  group: profile-activity
+  cancel-in-progress: false
 
 permissions:
   contents: write
 
 jobs:
   generate:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Generate light and dark SVGs
-        uses: Platane/snk/svg-only@v3
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Draw the contribution timeline
+        run: python3 scripts/activity.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Animate the calendar in both themes
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-snake.svg
-            dist/github-snake-dark.svg?palette=github-dark
-
-      - name: Publish animation to the output branch
-        uses: crazy-max/ghaction-github-pages@v5.1.0
+            dist/github-snake.svg?color_snake=#bd4e19&color_dots=#ebf0f1,#c4ece4,#79d3bf,#2c9881,#0a665c
+            dist/github-snake-dark.svg?color_snake=#ff9b54&color_dots=#1a232b,#15413e,#1e7567,#34b099,#67f4d9
+      - name: Publish only the generated graphics
+        uses: crazy-max/ghaction-github-pages@80cf0dddcbee30a0e5f9da6af0402c3aef8d1856 # v5.1.0
         with:
           target_branch: output
           build_dir: dist
+          keep_history: true
+          commit_message: Refresh GitHub activity graphics
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
