@@ -23,7 +23,6 @@
 | --- | --- |
 | [AutoGKI Patcher](https://github.com/femmynuppu/autogki-patcher) | Desktop toolkit for Android boot and kernel image workflows, with ADB/Fastboot utilities. Built with Tauri, Rust, and Vue. |
 | [GKI KernelSU SUSFS](https://github.com/femmynuppu/GKI_KernelSU_SUSFS) | Forked GKI kernel build tree for KernelSU/SUSFS workflows. |
-| [Klinik Utama Anam](https://github.com/femmynuppu/klinik-anam) | Clinic portal and management system codebase using Rust/Axum and a lightweight JavaScript frontend. Uses demo data. |
 
 ## Focus areas
 
