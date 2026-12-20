@@ -1,42 +1,12 @@
 """Build a cumulative chart from the same calendar GitHub shows on the profile."""
 import json
 import os
-import subprocess
-from datetime import date
 from pathlib import Path
-
-# Only calendar aggregates. The workflow token has no access to private projects.
-QUERY = """
-query($login: String!) {
-  user(login: $login) {
-    contributionsCollection {
-      restrictedContributionsCount
-      contributionCalendar {
-        totalContributions
-        weeks { contributionDays { date contributionCount } }
-      }
-    }
-  }
-}
-"""
+from calendar_data import fetch
 
 
-def calendar():
-    owner = os.environ.get("GITHUB_REPOSITORY_OWNER", "femmynuppu")
-    raw = subprocess.check_output(
-        ["gh", "api", "graphql", "-f", f"login={owner}", "-f", f"query={QUERY}"]
-    )
-    collection = json.loads(raw)["data"]["user"]["contributionsCollection"]
-    data = collection["contributionCalendar"]
-    days = [(date.fromisoformat(d["date"]), d["contributionCount"])
-            for week in data["weeks"] for d in week["contributionDays"]]
-    total = data["totalContributions"]
-    if not days or sum(n for _, n in days) != total:
-        raise ValueError("Incomplete contribution calendar")
-    return days, total, collection["restrictedContributionsCount"]
 
-
-def chart(days, total, restricted):
+def chart(days, total, restricted, timestamp):
     active = sum(1 for _, count in days if count)
     start, end = days[0][0], days[-1][0]
     window = f"{start:%d %b %Y} – {end:%d %b %Y}".upper()
@@ -76,7 +46,7 @@ text{{font-family:ui-monospace,Menlo,Consolas,monospace;fill:#b3c3c3;font-size:2
 </style>
 <rect width="1120" height="370" rx="18" fill="url(#panel)"/>
 <circle cx="51" cy="40" r="7" fill="#ffae6d"/>
-<text x="74" y="47" style="letter-spacing:1.8px">GITHUB ACTIVITY</text>
+<text x="74" y="47" style="letter-spacing:1px">GITHUB  /  {timestamp[:10]} {timestamp[11:16]} UTC</text>
 <text x="1076" y="47" text-anchor="end">{window}</text>
 <path stroke="#344045" d="M379 78V158M718 78V158"/>
 {stats_svg}
@@ -90,7 +60,28 @@ text{{font-family:ui-monospace,Menlo,Consolas,monospace;fill:#b3c3c3;font-size:2
 </svg>"""
 
 
-if __name__ == "__main__":
-    output = Path("dist")
+def render(output, previous=None):
+    days, data, timestamp = fetch()
+    if previous and previous.is_file():
+        old = json.loads(previous.read_text(encoding="utf-8"))
+        old.pop("updated", None)
+        if old == data:
+            print("Public calendar unchanged. The previous chart remains current.")
+            return False
     output.mkdir(exist_ok=True)
-    output.joinpath("activity.svg").write_text(chart(*calendar()), encoding="utf-8")
+    data["updated"] = timestamp
+    output.joinpath("activity.json").write_text(json.dumps(data, separators=(",", ":")) + "\n", encoding="utf-8")
+    output.joinpath("activity.svg").write_text(chart(days, data["total"], data["private"], timestamp), encoding="utf-8")
+    return True
+
+
+if __name__ == "__main__":
+    changed = render(Path("dist"), Path("previous.json"))
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+            print("changed=" + str(changed).lower(), file=output)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+            print("## GitHub profile activity", file=summary)
+            print("Validated the public calendar, its daily sum and anonymous contribution counts.", file=summary)
+            print("Publishing the new chart." if changed else "The published data already matches GitHub.", file=summary)

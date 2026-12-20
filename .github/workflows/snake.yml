@@ -2,13 +2,17 @@ name: Refresh profile activity
 
 on:
   schedule:
-    - cron: "17 0 * * *"
+    # The public chart fetches the current month on demand. This refresh
+    # keeps the earlier months and the fallback snapshot up to date.
+    - cron: "17 */3 * * *"
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - ".github/workflows/snake.yml"
       - "scripts/activity.py"
+      - "scripts/calendar_data.py"
+      - "scripts/test_calendar.py"
 
 concurrency:
   group: profile-activity
@@ -23,21 +27,33 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Check the calendar parser and privacy boundaries
+        run: python3 -B scripts/test_calendar.py
+      - name: Compare with the last published calendar
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -H 'Accept: application/vnd.github.raw+json' \
+            "repos/$GITHUB_REPOSITORY/contents/activity.json?ref=output" > previous.json
       - name: Draw the contribution timeline
+        id: calendar
         run: python3 scripts/activity.py
         env:
           GH_TOKEN: ${{ github.token }}
       - name: Animate the calendar in both themes
+        if: steps.calendar.outputs.changed == 'true'
         uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
             dist/github-snake.svg?color_snake=#bd4e19&color_dots=#ebf0f1,#c4ece4,#79d3bf,#2c9881,#0a665c
             dist/github-snake-dark.svg?color_snake=#ff9b54&color_dots=#1a232b,#15413e,#1e7567,#34b099,#67f4d9
-      - name: Publish only the generated graphics
+      - name: Publish the chart and anonymous counts
+        if: steps.calendar.outputs.changed == 'true'
         uses: crazy-max/ghaction-github-pages@80cf0dddcbee30a0e5f9da6af0402c3aef8d1856 # v5.1.0
         with:
           target_branch: output
