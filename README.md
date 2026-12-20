@@ -22,7 +22,7 @@ Makanya, AutoGKI mengecek ADB dan Fastboot secara terpisah. Aku juga sengaja men
 
 **[AutoGKI Patcher](https://github.com/femmynuppu/autogki-patcher)** kupakai untuk memasang APK atau melakukan patch pada boot image. Aku bikin antarmukanya dengan Vue dan memakai Tauri untuk aplikasi desktopnya. Kalau mau lihat cara kerjanya, mulai dari [kode pemantau perangkat](https://github.com/femmynuppu/autogki-patcher/blob/main/src-tauri/src/device.rs), lalu ikuti alurnya dari [proses di Rust](https://github.com/femmynuppu/autogki-patcher/blob/main/src-tauri/src/subprocess.rs) ke [terminal di Vue](https://github.com/femmynuppu/autogki-patcher/blob/main/src/components/cards/TerminalCard.vue). [Lihat rilis](https://github.com/femmynuppu/autogki-patcher/releases/tag/autogkipatcher)
 
-Untuk **[build kernel Android](https://github.com/femmynuppu/GKI_KernelSU_SUSFS)**, aku pakai fork dari [ReSukiSU-GKI](https://github.com/ReSukiSU-GKI/GKI_KernelSU_SUSFS). GitHub Actions menjalankan build Generic Kernel Image untuk Android 12 sampai 16 dan mengemas hasilnya dalam ZIP AnyKernel3. Aku juga punya workflow terpisah untuk [Xiaomi 13T](https://github.com/femmynuppu/aristotle-kernel-build/blob/main/.github/workflows/build-aristotle.yml) (`aristotle`) dan [Xiaomi 12 Lite](https://github.com/femmynuppu/taoyao-kernel-build/blob/main/.github/workflows/build-taoyao.yml) (`taoyao`).
+Di **[Android GKI Build](https://femmynuppu.github.io/android-gki-build/)**, aku pilih versi Android dan Linux, lalu GitHub Actions membuat ZIP AnyKernel3. Aku bisa membandingkan konfigurasi kernel, sumber dan hasil tes di laporan tiap build. [Kode proyek](https://github.com/femmynuppu/android-gki-build) ini melanjutkan pekerjaan dari [fork GKI sebelumnya](https://github.com/femmynuppu/GKI_KernelSU_SUSFS). Aku juga punya workflow terpisah untuk [Xiaomi 13T](https://github.com/femmynuppu/aristotle-kernel-build/blob/main/.github/workflows/build-aristotle.yml) (`aristotle`) dan [Xiaomi 12 Lite](https://github.com/femmynuppu/taoyao-kernel-build/blob/main/.github/workflows/build-taoyao.yml) (`taoyao`).
 
 </details>
 
@@ -37,15 +37,19 @@ The [device monitor](https://github.com/femmynuppu/autogki-patcher/blob/main/src
 
 </details>
 
-<a href="https://github.com/femmynuppu/GKI_KernelSU_SUSFS"><img width="100%" src="https://raw.githubusercontent.com/femmynuppu/femmynuppu/main/assets/gki-study.svg" alt="Android GKI builds. Three layers of a chip come together."></a>
+<a href="https://femmynuppu.github.io/android-gki-build/"><img width="100%" src="https://raw.githubusercontent.com/femmynuppu/femmynuppu/main/assets/gki-study.svg" alt="Android GKI builds. Three layers of a chip come together."></a>
 
-My **[Android kernel builds](https://github.com/femmynuppu/GKI_KernelSU_SUSFS)** run on GitHub Actions. I use a fork of [ReSukiSU-GKI](https://github.com/ReSukiSU-GKI/GKI_KernelSU_SUSFS) to build Generic Kernel Images for Android 12 through 16 and package them as AnyKernel3 ZIPs.
+In **[Android GKI Build](https://github.com/femmynuppu/android-gki-build)**, I can trace a kernel back to the source commits and configuration that produced it. I use GitHub Actions to build ARM64 kernels for Android 12 through 16. A second runner checks the files that people actually download. [Choose a kernel](https://femmynuppu.github.io/android-gki-build/#targets) · [See the build history](https://github.com/femmynuppu/android-gki-build/actions/workflows/manual-6.12.38.yml)
 
 My device-specific workflows live in separate repositories: [Xiaomi 13T](https://github.com/femmynuppu/aristotle-kernel-build/blob/main/.github/workflows/build-aristotle.yml) (`aristotle`) and [Xiaomi 12 Lite](https://github.com/femmynuppu/taoyao-kernel-build/blob/main/.github/workflows/build-taoyao.yml) (`taoyao`).
 
 ### GitHub activity
 
-<img width="100%" src="https://raw.githubusercontent.com/femmynuppu/femmynuppu/output/activity.svg" alt="Cumulative contributions over the past year, including private contributions GitHub counts anonymously.">
+<a href="https://femmynuppu-activity.enthusiasticounce32.chatgpt.site/"><img width="100%" src="https://femmynuppu-activity.enthusiasticounce32.chatgpt.site/activity.svg" alt="My GitHub contributions, anonymous private count and active days over the past year. Open the chart to refresh the numbers."></a>
+
+[Open live activity](https://femmynuppu-activity.enthusiasticounce32.chatgpt.site/) · [View the counts](https://femmynuppu-activity.enthusiasticounce32.chatgpt.site/activity.json) · [Last saved chart](https://raw.githubusercontent.com/femmynuppu/femmynuppu/output/activity.svg)
+
+GitHub may cache the image above. The live page checks my public calendar when you open it and once a minute while it’s visible.
 
 <details>
 <summary>Replay the contribution calendar</summary>
@@ -57,4 +61,4 @@ My device-specific workflows live in separate repositories: [Xiaomi 13T](https:/
 
 </details>
 
-[All projects](https://github.com/femmynuppu?tab=repositories&type=source) · [AutoGKI issues](https://github.com/femmynuppu/autogki-patcher/issues) · [Chart source](https://github.com/femmynuppu/femmynuppu/blob/main/scripts/activity.py)
+[All projects](https://github.com/femmynuppu?tab=repositories&type=source) · [AutoGKI issues](https://github.com/femmynuppu/autogki-patcher/issues) · [How the chart works](https://github.com/femmynuppu/femmynuppu/blob/main/ACTIVITY.md)
