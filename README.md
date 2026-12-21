@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-reduced-motion: no-preference)" srcset="https://raw.githubusercontent.com/femmynuppu/femmynuppu/main/assets/femmynuppu-board.webp">
-  <img width="100%" height="auto" alt="femmynuppu. Android kernels and Rust tools. An open phone sits beside a laptop on the workbench." src="https://raw.githubusercontent.com/femmynuppu/femmynuppu/main/assets/femmynuppu-board.png">
+  <source media="(prefers-reduced-motion: no-preference)" srcset="https://raw.githubusercontent.com/femmynuppu/femmynuppu/main/assets/teardown.webp">
+  <img width="100%" alt="femmynuppu. An Android phone with its back removed shows three rear cameras at the top, a central battery and a USB-C charging board at the bottom." src="https://raw.githubusercontent.com/femmynuppu/femmynuppu/main/assets/teardown.png">
 </picture>
 
 ## About me
